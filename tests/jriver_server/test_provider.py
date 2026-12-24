@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from typing import Any
+from typing import Any, cast
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -359,7 +359,7 @@ async def test_stream_details_images_and_on_played() -> None:
     assert "File=1001" in stream.path
     assert "Token=tok-1" in stream.path
     assert stream.loudness == pytest.approx(-11.5)
-    provider.mass.create_task.assert_called_once()  # type: ignore[attr-defined]
+    cast("MagicMock", provider.mass.create_task).assert_called_once()
 
     assert provider.accepts_stored_image_path("file:1001") is True
     assert provider.accepts_stored_image_path("http://example.com/a.jpg") is False
