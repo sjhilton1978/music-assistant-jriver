@@ -1,0 +1,55 @@
+{
+  "config_entries": {
+    "url": {
+      "label": "Server URL",
+      "description": "The URL, hostname, or IP address of the JRiver Media Center MCWS server (e.g. 'http://192.168.1.50:52199' or 'https://jriver.example.com'). Port defaults to 52199 if omitted."
+    },
+    "username": {
+      "label": "[%key:common::config_entries::username::label%]",
+      "description": "Optional Media Network username if authentication is enabled in JRiver Media Center."
+    },
+    "password": {
+      "label": "[%key:common::config_entries::password::label%]",
+      "description": "Optional Media Network password if authentication is enabled in JRiver Media Center."
+    },
+    "access_key": {
+      "label": "Access Key / Token",
+      "description": "Optional MCWS authentication token or Access Key (alternative to username and password)."
+    },
+    "verify_ssl": {
+      "label": "[%key:common::config_entries::verify_ssl::label%]",
+      "description": "[%key:common::config_entries::verify_ssl::description%]"
+    },
+    "include_smartlists": {
+      "label": "Include Smartlists",
+      "description": "Import JRiver audio Smartlists (read-only dynamic playlists) alongside regular playlists."
+    },
+    "include_recent_playing_now": {
+      "label": "Include Recent Playing Now playlists",
+      "description": "Include JRiver's automatically generated 'Recent Playing Now's' history playlists."
+    },
+    "report_plays": {
+      "label": "Report completed plays to JRiver",
+      "description": "Update JRiver play counts and last-played timestamps when a track finishes playing in Music Assistant."
+    }
+  },
+  "media": {
+    "folder": {
+      "jriver_views": {
+        "name": "JRiver Views"
+      }
+    }
+  },
+  "setup_flow": {
+    "user": {
+      "title": "Connect to JRiver Media Center Server",
+      "description": "Enter the address of your JRiver Media Center server with Media Network (MCWS) enabled."
+    }
+  },
+  "errors": {
+    "invalid_url": "Enter a valid hostname, IP address, or HTTP(S) URL for JRiver Media Center."
+  },
+  "manifest": {
+    "description": "Stream music and playlists from your JRiver Media Center library via MCWS."
+  }
+}

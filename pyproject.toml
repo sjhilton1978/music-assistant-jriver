@@ -1,0 +1,42 @@
+[project]
+name = "music-assistant-jriver"
+version = "0.1.0"
+description = "Music Assistant Community Catalog providers for JRiver Media Center (Player & Music Library)."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "codespell>=2.4.0",
+    "mypy>=1.15.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.11.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "PIE", "PT", "RET", "RUF", "S", "TRY"]
+ignore = ["E501", "TRY003", "TRY300", "S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["music_assistant"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+ignore_missing_imports = true
+follow_untyped_imports = true
+follow_imports = "silent"

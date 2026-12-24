@@ -1,0 +1,14 @@
+{
+  "type": "music",
+  "domain": "jriver_server",
+  "stage": "beta",
+  "name": "JRiver Media Center Server",
+  "description": "Stream music and playlists from your JRiver Media Center library via MCWS.",
+  "codeowners": ["@sjhilton1978"],
+  "provides": ["artist", "album", "track", "playlist"],
+  "requirements": [],
+  "documentation": "https://github.com/sjhilton1978/music-assistant-jriver#readme",
+  "support_url": "https://github.com/sjhilton1978/music-assistant-jriver/issues",
+  "multi_instance": true,
+  "builtin": false
+}

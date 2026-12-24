@@ -1,0 +1,13 @@
+{
+  "type": "player",
+  "domain": "jriver_player",
+  "stage": "beta",
+  "name": "JRiver Media Center Player",
+  "description": "Control JRiver Media Center playback zones natively via MCWS, with multi-zone support, gapless queueing, linked-zone grouping, and DSP controls.",
+  "codeowners": ["@sjhilton1978"],
+  "requirements": [],
+  "documentation": "https://github.com/sjhilton1978/music-assistant-jriver#readme",
+  "support_url": "https://github.com/sjhilton1978/music-assistant-jriver/issues",
+  "multi_instance": true,
+  "builtin": false
+}
