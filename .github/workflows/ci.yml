@@ -35,3 +35,27 @@ jobs:
 
       - name: Pytest
         run: uv run pytest -v
+
+  catalog-player-nightly:
+    uses: music-assistant/community-catalog/.github/workflows/check-provider.yml@main
+    with:
+      folder: providers/jriver_player
+      channel: nightly
+
+  catalog-player-stable:
+    uses: music-assistant/community-catalog/.github/workflows/check-provider.yml@main
+    with:
+      folder: providers/jriver_player
+      channel: "2.11"
+
+  catalog-server-nightly:
+    uses: music-assistant/community-catalog/.github/workflows/check-provider.yml@main
+    with:
+      folder: providers/jriver_server
+      channel: nightly
+
+  catalog-server-stable:
+    uses: music-assistant/community-catalog/.github/workflows/check-provider.yml@main
+    with:
+      folder: providers/jriver_server
+      channel: "2.11"
