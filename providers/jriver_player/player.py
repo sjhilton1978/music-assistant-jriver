@@ -27,7 +27,7 @@ from music_assistant_models.player import (
     PlayerSource,
 )
 
-from music_assistant.constants import IcyMetadata
+from music_assistant import constants as ma_constants
 from music_assistant.models.player_protocol import PlayableFormat, PlayerProtocol
 
 from .client import (
@@ -52,6 +52,8 @@ from .constants import (
 )
 
 if TYPE_CHECKING:
+    from music_assistant.constants import IcyMetadata
+
     from .client import JRiverClient
     from .provider import JRiverPlayerProvider
 
@@ -194,7 +196,8 @@ class JRiverPlayer(PlayerProtocol):
     @property
     def default_icy_metadata(self) -> IcyMetadata | None:
         """Enable ICY metadata by default for endless streams (flow mode / radio)."""
-        return IcyMetadata.FULL
+        icy_enum = getattr(ma_constants, "IcyMetadata", None)
+        return cast("IcyMetadata | None", icy_enum.FULL if icy_enum is not None else None)
 
     @property
     def poll_interval(self) -> int:
