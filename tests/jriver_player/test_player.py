@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
@@ -40,8 +41,8 @@ def _make_zone(zone_id: int = 0, name: str = "Living Room", *, is_dlna: bool = F
     )
 
 
-def _make_info(**overrides: object) -> JRiverPlaybackInfo:
-    defaults: dict[str, object] = {
+def _make_info(**overrides: Any) -> JRiverPlaybackInfo:
+    defaults: dict[str, Any] = {
         "zone_id": 0,
         "zone_name": "Living Room",
         "state": 2,
@@ -67,7 +68,7 @@ def _make_info(**overrides: object) -> JRiverPlaybackInfo:
         "linked_zones": (),
     }
     defaults.update(overrides)
-    return JRiverPlaybackInfo(**defaults)  # type: ignore[arg-type]
+    return JRiverPlaybackInfo(**defaults)
 
 
 def _make_provider_and_players(
@@ -127,12 +128,12 @@ def _make_provider_and_players(
         players[zone.zone_id] = player
 
     by_pid = {p.protocol_id: p for p in players.values()}
-    provider.get_protocol = MagicMock(side_effect=lambda pid, **_kw: by_pid.get(pid))  # type: ignore[method-assign]
+    cast("Any", provider).get_protocol = MagicMock(side_effect=lambda pid, **_kw: by_pid.get(pid))
     return provider, players, client
 
 
 def _state(player: JRiverPlayer) -> PlaybackState:
-    return player.playback_state
+    return PlaybackState(player.playback_state)
 
 
 @pytest.mark.parametrize(
